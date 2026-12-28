@@ -1,0 +1,23 @@
+{
+  "name": "meo-no",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "npm run build && node rust.mjs run --locked",
+    "test": "node rust.mjs test --locked && node rust.mjs build --locked && node tests/rooms.mjs",
+    "prebuild": "node art.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:responsive": "node tests/responsive.mjs"
+  },
+  "dependencies": {
+    "livekit-client": "2.26.3",
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "prettier": "^3.8.0",
+    "sharp": "^0.34.5",
+    "vite": "6.4.6"
+  }
+}

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: meo-no-server
+    runtime: rust
+    region: singapore
+    plan: free
+    buildCommand: cargo build --release --locked
+    startCommand: ./target/release/meo-no
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+

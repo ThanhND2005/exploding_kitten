@@ -1,0 +1,13 @@
+/.env
+/.check/
+/target/
+/node_modules/
+/dist/
+/sound-private/
+*.log
+/public/art/
+/.env.*
+!/.env.example
+/.vercel/
+/meo-no-source.zip
+/Meo-No.exe
