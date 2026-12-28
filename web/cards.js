@@ -7,7 +7,7 @@ export const cards = {
   ],
   defuse: [
     'Defuse',
-    'Giữ lại để gỡ bom khi gặp nguy hiểm. Sau khi gỡ, bạn chọn vị trí giấu bom trong chồng rút.',
+    'Sau khi gỡ bom, lá Defuse vào chồng bài bỏ. Bạn bí mật đặt lại lá bom vào chồng rút.',
   ],
   attack: [
     'Attack ×2',

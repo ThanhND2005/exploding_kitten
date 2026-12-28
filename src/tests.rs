@@ -38,6 +38,26 @@ fn distribution_all_rooms() {
                 && p.has("defuse")
                 && !p.has("bomb")
                 && !p.has("implode")));
+            let copies = if n > 5 { 2 } else { 1 };
+            let cards: Vec<_> = g
+                .pile
+                .iter()
+                .chain(&g.stash)
+                .chain(g.seats.iter().flat_map(|p| &p.hand))
+                .collect();
+            for &(kind, count) in SETS[0] {
+                if !matches!(kind, "bomb" | "defuse") {
+                    assert_eq!(
+                        cards.iter().filter(|c| c.k == kind).count(),
+                        (count + 1) * copies,
+                        "{kind} in room of {n}, mask {mask}"
+                    );
+                }
+            }
+            assert_eq!(
+                g.pile.iter().filter(|c| c.k == "defuse").count(),
+                if n <= 3 { 2 } else { 6 * copies - n }
+            );
             assert_eq!(
                 g.pile
                     .iter()
@@ -91,8 +111,17 @@ fn bombs_and_insertion() {
     assert_eq!(g.view(0)["phase"]["card"]["k"], "bomb");
     assert!(g.view(1)["phase"]["card"].is_null());
     choose(&mut g, 0, 0);
+    assert!(g.seats[0].hand.is_empty());
+    assert_eq!(g.view(1)["discard"][0]["k"], "defuse");
+    assert_eq!(g.view(0)["phase"]["card"]["k"], "bomb");
     assert_eq!(g.view(1)["phase"]["card"], Value::Null);
     choose(&mut g, 0, 1);
+    assert_eq!(g.discard.len(), 1);
+    assert_eq!(g.discard[0].k, "defuse");
+    assert_eq!(
+        g.pile.iter().map(|c| c.k).collect::<Vec<_>>(),
+        ["implode", "bomb"]
+    );
     draw(&mut g, 1);
     choose(&mut g, 1, 0);
     assert_eq!(g.view(0)["imploding"], 0);
@@ -136,6 +165,8 @@ fn bomb_draw_without_prompt_and_timeout() {
     g.deadline = Instant::now();
     assert!(g.tick(&[false, false]));
     assert!(matches!(g.phase, Insert(0, _, true)));
+    assert_eq!(g.discard[0].k, "defuse");
+    assert!(g.pile.is_empty());
 }
 #[test]
 fn streak_loss() {

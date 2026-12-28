@@ -198,8 +198,16 @@ fn combo(cs: &[Card]) -> Result<Kind> {
 impl Game {
     pub fn new(n: usize, sets: [bool; 3]) -> Self {
         let mut deck = pack(0);
+        // Reuse one illustration per ordinary kind without shifting the pack's art indices.
+        let mut extra = deck.clone();
+        extra.dedup_by_key(|c| c.k);
+        deck.extend(
+            extra
+                .into_iter()
+                .filter(|c| !matches!(c.k, "bomb" | "defuse")),
+        );
         if n > 5 {
-            deck.extend(pack(0))
+            deck.extend_from_within(..)
         }
         for (i, on) in sets.iter().enumerate() {
             if *on {
@@ -750,34 +758,31 @@ impl Game {
                 }
             }
             Defuse(a, _, end) if op == "choose" && v["value"] == "decline" => self.explode(a, end),
-            Defuse(a, b, end) if op == "choose" => {
+            Defuse(a, bomb, end) if op == "choose" => {
                 let p = &mut self.seats[a];
                 let idx = if p.blind {
                     rng.gen_range(0..p.hand.len())
                 } else {
                     p.index("defuse").ok_or("Không có Defuse.")?
                 };
-                let c = p.pop(idx);
-                if c.k == "defuse" {
+                let revealed = p.pop(idx);
+                if revealed.k == "bomb" {
+                    self.pile.insert(0, revealed)
+                } else {
+                    self.discard.push(revealed)
+                }
+                if revealed.k == "defuse" {
                     p.blind = false;
-                    self.discard.push(c);
                     self.event(a, "defuse");
-                    if let Some(c) = b {
-                        self.phase = Insert(a, c, end)
+                    if let Some(bomb) = bomb {
+                        self.phase = Insert(a, bomb, end)
                     } else if let Some(prior) = self.resume.take() {
                         self.phase = *prior
                     }
+                } else if !p.hand.is_empty() {
+                    self.phase = Defuse(a, bomb, end)
                 } else {
-                    if c.k == "bomb" {
-                        self.pile.insert(0, c)
-                    } else {
-                        self.discard.push(c)
-                    }
-                    if !p.hand.is_empty() {
-                        self.phase = Defuse(a, b, end)
-                    } else {
-                        self.explode(a, end)
-                    }
+                    self.explode(a, end)
                 }
             }
             _ => return Err("Chưa thể thực hiện thao tác này."),

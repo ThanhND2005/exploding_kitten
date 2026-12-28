@@ -793,7 +793,10 @@ function actions() {
           title(p.card.k) +
           '</h2>' +
           face(p.card, 85) +
-          `<p>Chỉ bạn biết vị trí đã chọn.</p><label>Trên cùng <input type="range" id="position" min="0" max="${g.left}" value="0"> Dưới đáy</label><p id="where">Vị trí số 1 từ trên xuống</p>` +
+          (g.events.some(([, k]) => k === 'defuse')
+            ? '<p>Defuse đã vào chồng bài bỏ. Hãy chọn vị trí giấu bom trong chồng rút.</p>'
+            : '<p>Chỉ bạn biết vị trí đã chọn.</p>') +
+          `<label>Trên cùng <input type="range" id="position" min="0" max="${g.left}" value="0"> Dưới đáy</label><p id="where">Vị trí số 1 từ trên xuống</p>` +
           button('insert', 'Đặt bài', 'green')
         break
       case 'view': {

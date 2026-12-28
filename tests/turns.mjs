@@ -131,6 +131,18 @@ try {
       .locator(mobile ? '[data-op=confirm]' : '[data-op=decline]')
       .click()
   }
+  update({
+    phase: { type: 'insert', card },
+    events: [[0, 'defuse']],
+    discard: game.hand,
+    hand: [],
+  })
+  await page.getByText('Defuse đã vào chồng bài bỏ', { exact: false }).waitFor()
+  assert.equal(
+    await page.locator('.box img').getAttribute('src'),
+    '/art/cards/streaking-1.webp',
+  )
+  assert.match(await page.locator('.piles > div').last().textContent(), /1 lá/)
   update({ phase: { type: 'done' }, events: [[0, 'dead']], turn: 1, who: 1 })
   await page.waitForSelector('.finished')
   assert.equal(await page.title(), initialTitle)
