@@ -909,17 +909,145 @@ h2 {
   font-size: 15px;
   max-width: 105px;
 }
+.box:has(> .guide) {
+  display: flex;
+  flex-direction: column;
+  width: 700px;
+  overflow: hidden;
+}
 .guide {
   text-align: left;
-  max-width: 540px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 10px 10px 3px;
+  font-size: 18px;
+  line-height: 1.35;
+  scrollbar-width: thin;
+  scrollbar-color: #a55e48 transparent;
 }
-.guide details {
-  padding: 9px 0;
+.guide nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  padding: 6px 0 10px;
+  background: #fff3d8;
+}
+.guide nav button {
+  margin: 0;
+  flex: auto;
+  padding: 6px 2px;
+  font-size: 17px;
+}
+.guide .guideHint {
+  margin: 0 0 12px;
+  color: #744838;
+  font-style: italic;
+  text-align: center;
+}
+.guide h3 {
+  margin: 8px 0 0;
+  padding: 6px 12px;
+  color: #fff3d8;
+  background: #84232b;
+  border-radius: 8px;
+}
+.guide h3,
+.guideRow {
+  scroll-margin-top: 60px;
+}
+.guideRow + .guideRow {
   border-top: 1px solid #d1b899;
 }
-.guide summary {
+.guideInfo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 5px;
+}
+.guideInfo strong {
+  display: block;
+  color: #8a2128;
+  font-size: 1.15em;
+  margin-bottom: 4px;
+}
+.guideInfo::-webkit-details-marker {
+  display: none;
+}
+summary.guideInfo::after {
+  content: '';
+  flex: 0 0 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border: solid #8a2128;
+  border-width: 0 3px 3px 0;
+  margin: 0 4px 0 auto;
+}
+details[open] > .guideInfo::after {
+  transform: rotate(225deg);
+}
+.guideArt {
+  display: grid;
+  place-items: center;
+  flex: 0 0 86px;
+}
+.guideArt img {
+  grid-area: 1 / 1;
+  width: 86px;
+}
+section.guideRow .guideArt img {
+  width: 52px;
+  transform: translateX(calc(var(--offset) * 9px))
+    rotate(calc(var(--offset) * 8deg));
+}
+.guideViewer {
+  text-align: center;
+  padding: 4px 0 14px;
+}
+.guideViewer img {
+  width: 215px;
+}
+.guideControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
   font-weight: bold;
-  color: #98252d;
+}
+.guideControls button {
+  font:
+    bold 28px/34px Arial,
+    sans-serif;
+  padding: 0 16px;
+}
+.mobile .guide {
+  padding-right: 4px;
+  font-size: 16px;
+}
+.mobile .guide nav {
+  gap: 4px;
+}
+.mobile .guide nav button {
+  font-size: 14px;
+}
+.mobile .guideInfo {
+  gap: 12px;
+}
+.mobile .guideArt {
+  flex-basis: 68px;
+}
+.mobile .guideArt img {
+  width: 68px;
+}
+.mobile section.guideRow .guideArt img {
+  width: 38px;
+  transform: translateX(calc(var(--offset) * 7px))
+    rotate(calc(var(--offset) * 8deg));
+}
+.mobile .guideViewer img {
+  width: min(170px, calc(var(--h) * 0.22));
 }
 .settings label {
   display: flex;
@@ -1225,7 +1353,7 @@ h2 {
   font-size: 13px;
   padding-inline: 5px;
 }
-.mobile .mobile-tools [data-op="settings"] {
+.mobile .mobile-tools [data-op='settings'] {
   min-width: 35px;
 }
 .mobile .mobile-tools .leaveRoom {

@@ -27,6 +27,7 @@ Trên PC, giao diện tự lấp đầy cửa sổ. Nhấn biểu tượng bốn
 4. Chạm bài để đọc mô tả và chọn, chạm thêm lá để ghép bộ. Nhấn ảnh trong khung mô tả để xem lớn với tỉ lệ gốc. Đóng ảnh để tiếp tục với các lá đã chọn. Đồng hồ vẫn chạy khi xem ảnh. **Xem bài** mở danh sách khi nhiều lá che nhau. Chạm chồng bài bỏ để xem lại. Chạm avatar để xem trạng thái. Trên điện thoại, nhấn tiêu đề chat để mở rộng.
 5. Mic mặc định tắt. Khi có ít nhất hai người trực tuyến, nhấn **Bật mic** để trò chuyện. Người bật loa sẽ tự nghe khi có người bật mic. Nút loa tắt cả tiếng hiệu ứng và giọng nói. Cài đặt cho phép đổi tên, chỉnh âm lượng hiệu ứng và rời phòng.
 6. Trong ván, nhấn **Rời phòng** trên thanh trên cùng rồi xác nhận để về trang chủ. Nếu còn người khác trong phòng, máy sẽ chơi thay bạn. Chọn **Ở lại** để tiếp tục chơi.
+7. Mở **Hướng dẫn** ở trang chủ hoặc **Luật chơi** trong cài đặt. Chọn bộ bài để tra cứu, chạm vào một lá để phóng to và dùng các mũi tên để xem các mẫu ảnh khác. Mục **Ghép bộ** có minh họa cho từng cách kết hợp bài.
 
 ## Triển khai
 

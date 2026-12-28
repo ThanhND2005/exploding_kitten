@@ -1,4 +1,5 @@
 import { cards, title, face } from './cards'
+import { guideCards, changeGuideImage } from './guide'
 import {
   unlock,
   sound,
@@ -863,14 +864,15 @@ function changeName(s) {
 function guide() {
   dialog(
     'Hướng dẫn chơi',
-    `<div class="guide"><p>Mỗi người nhận 7 lá và 1 Defuse. Đến lượt, bạn có thể đánh nhiều hành động liên tiếp. Rút một lá để kết thúc lượt. Người sống sót cuối cùng thắng.</p><p>Chạm một lá để đọc tác dụng, chạm thêm để ghép bộ. Khi có Nope, chọn chặn hoặc bỏ qua. Bạn có 30 giây cho mỗi bước. Hết giờ, máy tự rút hoặc chọn thay bạn.</p><p>Chơi ngay ghép bạn vào phòng công khai. Tạo phòng để mời bạn bằng mã hoặc thêm người máy. Chủ phòng chọn bộ bài và bắt đầu khi khách đã sẵn sàng.</p>${Object.entries(
-      cards,
-    )
-      .map(
-        ([, v]) =>
-          '<details><summary>' + v[0] + '</summary>' + v[1] + '</details>',
-      )
-      .join('')}</div>`,
+    `<div class="guide"><p>Mỗi người nhận 7 lá và 1 Defuse. Đến lượt, bạn có thể đánh nhiều hành động liên tiếp. Rút một lá để kết thúc lượt. Người sống sót cuối cùng thắng.</p><p>Chạm một lá để đọc tác dụng, chạm thêm để ghép bộ. Khi có Nope, chọn chặn hoặc bỏ qua. Bạn có 30 giây cho mỗi bước. Hết giờ, máy tự rút hoặc chọn thay bạn.</p><p>Chơi ngay ghép bạn vào phòng công khai. Tạo phòng để mời bạn bằng mã hoặc thêm người máy. Chủ phòng chọn bộ bài và bắt đầu khi khách đã sẵn sàng.</p>${guideCards(sets)}</div>`,
+    'guide',
+  )
+  document.querySelector('.guide').addEventListener(
+    'toggle',
+    (event) => {
+      if (event.target.open) event.target.scrollIntoView({ block: 'nearest' })
+    },
+    true,
   )
 }
 document.addEventListener('pointerdown', unlock, { passive: true })
@@ -932,6 +934,12 @@ document.addEventListener('click', async (e) => {
       break
     case 'guide':
       guide()
+      break
+    case 'guideGroup':
+      $('guideGroup' + i).scrollIntoView({ block: 'start' })
+      break
+    case 'guideImage':
+      changeGuideImage(b, i)
       break
     case 'close':
       closeDialog()
